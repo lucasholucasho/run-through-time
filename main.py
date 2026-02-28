@@ -28,6 +28,9 @@ if not st.session_state.submitted:
             "Select your activity:",
             ["Run", "Walk", "Hike", "Bike", "Swim"]
         )
+        target_miles_input = st.number_input(
+           "How many miles do you want to go?", min_value=0.1, step=0.1
+        )
         submitted = st.form_submit_button("Submit")
         if submitted:
             if destination_input.strip() == "":
@@ -35,12 +38,14 @@ if not st.session_state.submitted:
             else:
                 st.session_state.destination = destination_input
                 st.session_state.activity = activity_input
+                st.session_state.target_miles = target_miles_input
                 st.session_state.submitted = True
 
 # -----------------------------
 # Step 2: Map & demo
 # -----------------------------
 if st.session_state.submitted:
+    st.write(f"Generating **{st.session_state.target_miles}-mile** route for **{st.session_state.activity}** to **{st.session_state.destination}**")
 
     # -----------------------------
     # Pre-defined route (demo)
